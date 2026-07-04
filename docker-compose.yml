@@ -1,0 +1,27 @@
+
+services:
+  api:
+    build: .
+    container_name: node_api
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env
+    environment:
+      - PORT=3000
+      - MONGODB_URL=mongodb://mongo:27017/task_10
+    depends_on:
+      - mongo
+    restart: always
+
+  mongo:
+    image: mongo:8.0
+    container_name: mongodb_service
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+    restart: always
+
+volumes:
+  mongo_data:
